@@ -259,7 +259,7 @@
 	#endif
 
 	#define OTHERBOOTARGS   "earlycon=sbi riscv.fwsz="  __stringify(CVIMMAP_OPENSBI_SIZE) " " \
-		EARLYCON_RELEASE CONSOLE_LOGLEVEL
+		EARLYCON_RELEASE CONSOLE_LOGLEVEL " spidev.bufsiz=524288 cma=64M cvi_ion_size=107520"
 
 	/* config mtdids */
 	#ifdef CONFIG_NAND_SUPPORT
