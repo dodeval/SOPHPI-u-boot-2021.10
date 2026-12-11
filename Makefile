@@ -1155,7 +1155,7 @@ dts/dt.dtb: u-boot
 	$(Q)$(MAKE) $(build)=dts dtbs
 ifeq ($(CONFIG_FIT_SIGNATURE),y)
 	@echo "  PUBKEY  $@"
-	$(BUILD_PATH)/tools/common/prebuild/mkimage -K $@ -r -k $(RAMDISK_PATH)/keys/ -f $(RAMDISK_PATH)/$(RAMDISK_OUTPUT_FOLDER)/multi.its $(RAMDISK_PATH)/$(RAMDISK_OUTPUT_FOLDER)/multi.itb
+	$(BUILD_PATH)/tools/common/prebuild/mkimage -K $@ -r -k $(if $(RAMDISK_KEYS_DIR_ABS),$(RAMDISK_KEYS_DIR_ABS),$(RAMDISK_PATH)/keys)/ -f $(RAMDISK_PATH)/$(RAMDISK_OUTPUT_FOLDER)/multi.its $(RAMDISK_PATH)/$(RAMDISK_OUTPUT_FOLDER)/multi.itb
 	@echo "Public key embedded into $@"
 endif
 
